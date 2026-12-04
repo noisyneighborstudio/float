@@ -49,6 +49,27 @@ private func floatIsWeb(_ u: URL) -> Bool {
     ["http", "https"].contains(u.scheme?.lowercased() ?? "")
 }
 
+/// Safe subframe-only URLs (e.g. `<iframe srcdoc="...">` used by HBO Max / Arkose Labs login
+/// verification, plus `blob:http(s):` and `data:` embeds). Top-level navigations remain strictly
+/// limited to `http(s)` and `about:blank`, and `file://` / custom schemes are always blocked.
+private func floatIsAllowedSubframeURL(_ u: URL) -> Bool {
+    let lower = u.absoluteString.lowercased()
+    if lower == "about:blank" || lower == "about:srcdoc"
+        || lower.hasPrefix("about:blank?") || lower.hasPrefix("about:blank#")
+        || lower.hasPrefix("about:srcdoc?") || lower.hasPrefix("about:srcdoc#") {
+        return true
+    }
+    switch u.scheme?.lowercased() {
+    case "http", "https", "data":
+        return true
+    case "blob":
+        let rest = String(lower.dropFirst("blob:".count))
+        return rest.hasPrefix("http://") || rest.hasPrefix("https://")
+    default:
+        return false
+    }
+}
+
 private func floatNormalizedHost(_ host: String) -> String {
     let lower = host.lowercased()
     return lower.hasPrefix("www.") ? String(lower.dropFirst(4)) : lower
@@ -1224,6 +1245,9 @@ private final class FloatBrowserDelegate: NSObject, WKNavigationDelegate, WKUIDe
     func webView(_ w: WKWebView, decidePolicyFor a: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         guard let u = a.request.url else { return decisionHandler(.allow) }
         if u.absoluteString == "about:blank" || floatIsWeb(u) {
+            return decisionHandler(.allow)
+        }
+        if let frame = a.targetFrame, !frame.isMainFrame, floatIsAllowedSubframeURL(u) {
             return decisionHandler(.allow)
         }
         decisionHandler(.cancel)
