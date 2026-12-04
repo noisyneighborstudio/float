@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
 <channel><title>Float Updates</title><item>
-<title>Float 1.14.0</title><pubDate>Thu, 26 Nov 2026 19:39:03 +0000</pubDate>
+<title>Float 1.14.1</title><pubDate>Fri, 04 Dec 2026 16:29:57 +0000</pubDate>
 <link>https://github.com/noisyneighborstudio/float/releases/latest</link>
 <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-<enclosure url="https://github.com/noisyneighborstudio/float/releases/download/v1.14.0/Float-1.14.0.zip" sparkle:version="35" sparkle:shortVersionString="1.14.0" length="18716775" type="application/octet-stream" sparkle:edSignature="gNixv8hDuoS4f/J1vMrGloavI0HaLyzpdA7hrMmqc1nJDhoa+G25592ny/ijCi2PeaGfiUAi/dQSiHcJlfiZAA=="/>
+<enclosure url="https://github.com/noisyneighborstudio/float/releases/download/v1.14.1/Float-1.14.1.zip" sparkle:version="36" sparkle:shortVersionString="1.14.1" length="20175176" type="application/octet-stream" sparkle:edSignature="luavmvm+Ut6/z4fa/d/6f/Be88CyCNwiydjiOGmHNPAaeZflZFxoRAmlfKn23yr89x1Qr0Hs6q1OP4Qn8uH4Bg=="/>
 </item></channel></rss>
