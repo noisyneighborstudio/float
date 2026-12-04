@@ -1,12 +1,12 @@
 {
-  "version": "1.14.0",
-  "tag": "v1.14.0",
-  "build": 35,
-  "url": "https://github.com/noisyneighborstudio/float/releases/download/v1.14.0/Float-1.14.0.zip",
-  "releaseUrl": "https://github.com/noisyneighborstudio/float/releases/tag/v1.14.0",
-  "sizeBytes": 18716775,
-  "sizeLabel": "17.8 MB",
+  "version": "1.14.1",
+  "tag": "v1.14.1",
+  "build": 36,
+  "url": "https://github.com/noisyneighborstudio/float/releases/download/v1.14.1/Float-1.14.1.zip",
+  "releaseUrl": "https://github.com/noisyneighborstudio/float/releases/tag/v1.14.1",
+  "sizeBytes": 20175176,
+  "sizeLabel": "19.2 MB",
   "minMacOS": "13.0",
-  "publishedAt": "Thu, 26 Nov 2026 19:39:03 +0000",
-  "edSignature": "gNixv8hDuoS4f/J1vMrGloavI0HaLyzpdA7hrMmqc1nJDhoa+G25592ny/ijCi2PeaGfiUAi/dQSiHcJlfiZAA=="
+  "publishedAt": "Fri, 04 Dec 2026 16:29:57 +0000",
+  "edSignature": "luavmvm+Ut6/z4fa/d/6f/Be88CyCNwiydjiOGmHNPAaeZflZFxoRAmlfKn23yr89x1Qr0Hs6q1OP4Qn8uH4Bg=="
 }
